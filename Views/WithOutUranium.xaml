@@ -3,10 +3,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MyUraniumDemo.Views.WithOutUranium"
              Title="WithOutUranium">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+            <Label
+                Text="Enter Player Name"
+                FontSize="18"
+                FontAttributes="Bold"
+                Margin="0,0,0,10"/>
+
+            <Entry
+                x:Name="PlayerNameEntry"
+                Text="{Binding PlayerNameInput}"
+                Placeholder="Enter name..."
+                Margin="0,0,0,10"/>
+
+            <Button
+                Text="Add Player"
+                Command="{Binding AddPlayerCommand}"/>
+
+            <CollectionView ItemsSource="{Binding Players}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, 100"
+                              Padding="10">
+                            <Label Text="{Binding Name}"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"/>
+                            <Label Text="{Binding Score}"
+                                   Grid.Column="1"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

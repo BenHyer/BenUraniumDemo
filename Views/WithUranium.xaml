@@ -1,11 +1,36 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage x:Class="MyUraniumDemo.Views.WithUranium"
-                            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                            xmlns:local="clr-namespace:MyUraniumDemo.Views">
-    <StackLayout>
-        <Label Text="Welcome to .NET MAUI!!!"
-               HorizontalOptions="Center"
-               VerticalOptions="Center"/>
-    </StackLayout>
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MyUraniumDemo.Views"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <material:TextField
+                x:Name="PlayerNameEntry"
+                Title="Player Name"
+                Text="{Binding PlayerNameInput}"
+                AccentColor="{StaticResource Primary}"/>
+
+            <Button
+                Text="Add Player"
+                Command="{Binding AddPlayerCommand}"
+                StyleClass="FilledButton"/>
+
+            <material:DataGrid ItemsSource="{Binding Players}">
+                <material:DataGrid.Columns>
+                    <material:DataGridColumn Title="Name"
+                                             ValueBinding="{Binding Name}"/>
+                    <material:DataGridColumn Title="Score"
+                                             ValueBinding="{Binding Score}"
+                                             Width="100"/>
+                </material:DataGrid.Columns>
+            </material:DataGrid>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

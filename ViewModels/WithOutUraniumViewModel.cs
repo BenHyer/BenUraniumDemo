@@ -3,13 +3,33 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using Microsoft.Maui.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace MyUraniumDemo.ViewModels
 {
-    public partial class WithOutUraniumViewModel
+    public partial class WithOutUraniumViewModel : ObservableObject
     {
-        
-        public ObservableCollection<Player> Players { get; set; }
+        [ObservableProperty]
+        public ObservableCollection<Player> players;
+
+        [ObservableProperty]
+        private string? playerNameInput;
+
+        [RelayCommand]
+        private void AddPlayer()
+        {
+            if (!string.IsNullOrWhiteSpace(PlayerNameInput))
+            {
+                Players.Add(new Player
+                {
+                    Name = PlayerNameInput,
+                    Score = 0
+                });
+                PlayerNameInput = string.Empty;
+            }
+        }
 
         public WithOutUraniumViewModel()
         {
