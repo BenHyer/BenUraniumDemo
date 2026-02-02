@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyUraniumDemo.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyUraniumDemo"
+    xmlns:views="clr-namespace:MyUraniumDemo.Views">
+
+    <TabBar>
+        <ShellContent
+            Title="Home"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="With Uranium"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:WithUranium}"
+            Route="WithUranium" />
+
+        <ShellContent
+            Title="Without Uranium"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:WithOutUranium}"
+            Route="WithoutUranium" />
+    </TabBar>
+
+</Shell>
